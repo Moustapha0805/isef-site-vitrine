@@ -696,6 +696,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!validateContactForm()) return;
 
+      const cycleSelect = document.getElementById('cycle-select');
+      const cycleLabel =
+        cycleSelect && cycleSelect.selectedOptions.length
+          ? cycleSelect.selectedOptions[0].textContent.trim()
+          : 'Demande d\'information';
+
+      const subject = encodeURIComponent(`[Site ISEF] ${cycleLabel} — ${fullNameInput.value.trim()}`);
+      const body = encodeURIComponent(
+        `Nom complet du parent : ${fullNameInput.value.trim()}\n` +
+        `Téléphone : ${phoneInput.value.trim()}\n` +
+        `Email : ${emailInput.value.trim()}\n` +
+        `Objet / Cycle : ${cycleLabel}\n\n` +
+        `Message :\n${messageInput.value.trim()}`
+      );
+
+      // Ouvre la messagerie du visiteur pré-remplie vers l'adresse de réception de l'école
+      window.location.href = `mailto:gmoustapha810@gmail.com?subject=${subject}&body=${body}`;
+
       // Affichage du message de confirmation et réinitialisation propre
       if (formSuccessBanner) {
         formSuccessBanner.hidden = false;
